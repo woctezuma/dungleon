@@ -1,9 +1,13 @@
+import numpy as np
+
 from src.block_utils import extract_tiled_elements
 from src.config import ELEMENT_OFFSET, ELEMENT_WIDTH
-from src.image_utils import auto_crop_img_list, auto_crop, rescale_img_list
+from src.image_utils import auto_crop, auto_crop_img_list, rescale_img_list
 
 
-def extract_puzzle_elements(img, trim_sprites=True, scale=1.0, verbose=True):
+def extract_puzzle_elements(
+    img: np.ndarray, trim_sprites: bool = True, scale: float = 1.0, verbose: bool = True
+) -> list[np.ndarray]:
     element_width = ELEMENT_WIDTH
     element_offset = ELEMENT_OFFSET
 

@@ -1,3 +1,5 @@
+from collections.abc import Iterable
+
 import numpy as np
 from skimage.feature import match_template
 
@@ -8,8 +10,12 @@ from src.image_utils import auto_crop
 
 
 def match_puzzle_element(
-    sprites, puzzle_element, block_width=None, factor=OTSU_FACTOR, verbose=False
-):
+    sprites: np.ndarray,
+    puzzle_element: np.ndarray,
+    block_width: int | None = None,
+    factor: float = OTSU_FACTOR,
+    verbose: bool = False,
+) -> int:
     if block_width is None:
         # NB: these blocks are squares anyway.
         block_width = sprites.shape[0]
@@ -24,7 +30,7 @@ def match_puzzle_element(
         puzzle_element = auto_crop(puzzle_element, factor=factor)
         result = match_template(sprites, puzzle_element)
     ij = np.unravel_index(np.argmax(result), result.shape)
-    x, y = ij[::-1]
+    x, y = int(ij[1]), int(ij[0])
 
     if verbose:
         print(f"Match (ordinate, abscissa): (y, x) = ({y}, {x})")
@@ -38,7 +44,9 @@ def match_puzzle_element(
     return sprite_index
 
 
-def match_puzzle(sprites, puzzle, verbose=False):
+def match_puzzle(
+    sprites: np.ndarray, puzzle: list[np.ndarray], verbose: bool = False
+) -> list[int]:
     parsed_puzzle = []
 
     for i, puzzle_element in enumerate(puzzle, start=1):
@@ -49,7 +57,9 @@ def match_puzzle(sprites, puzzle, verbose=False):
     return parsed_puzzle
 
 
-def match_all_puzzles(sprites, puzzles, verbose=False):
+def match_all_puzzles(
+    sprites: np.ndarray, puzzles: Iterable[list[np.ndarray]], verbose: bool = False
+) -> list[list[int]]:
     all_parsed_puzzles = []
 
     for i, puzzle in enumerate(puzzles, start=1):
