@@ -6,11 +6,11 @@ import requests
 from src.config import MAX_DOWNLOADS
 
 
-def get_file_ext(url):
+def get_file_ext(url: str) -> str:
     return url.split(".")[-1]
 
 
-def download_file(url, fname):
+def download_file(url: str, fname: str) -> str:
     # Reference:https://stackoverflow.com/a/39217788/376454
 
     with requests.get(url, stream=True) as r:
@@ -20,7 +20,7 @@ def download_file(url, fname):
     return fname
 
 
-def download_files(urls, output_folder):
+def download_files(urls: list[str], output_folder: str) -> None:
     num_files = len(urls)
     assert num_files < MAX_DOWNLOADS, f"Refusing to download {num_files} files at once"
 

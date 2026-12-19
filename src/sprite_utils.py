@@ -1,3 +1,4 @@
+import numpy as np
 from skimage.transform import rescale
 
 from src.block_utils import extract_square_blocks
@@ -11,9 +12,9 @@ def get_rescale_factor() -> float:
     return TRIMMED_KNIGHT_PUZZLE_WIDTH / TRIMMED_KNIGHT_SPRITE_WIDTH
 
 
-def load_sprites_as_img(as_gray=True, scale=1.0):
+def load_sprites_as_img(as_gray: bool = True, scale: float = 1.0) -> np.ndarray:
     fname = get_fname_for_character_sprites()
-    img = load_img(fname, as_gray=as_gray)
+    img: np.ndarray = load_img(fname, as_gray=as_gray)
 
     if scale != 1:
         print(f"Scaling aggregated sprites by a factor {scale:.2f}")
@@ -22,9 +23,11 @@ def load_sprites_as_img(as_gray=True, scale=1.0):
     return img
 
 
-def load_sprites_as_img_list(as_gray=True, trim_sprites=True, scale=1.0):
+def load_sprites_as_img_list(
+    as_gray: bool = True, trim_sprites: bool = True, scale: float = 1.0
+) -> list[np.ndarray]:
     img = load_sprites_as_img(as_gray=as_gray)
-    sprites = extract_square_blocks(img)
+    sprites: list[np.ndarray] = list(extract_square_blocks(img))
 
     if trim_sprites:
         print("Trimming individual sprites.")
