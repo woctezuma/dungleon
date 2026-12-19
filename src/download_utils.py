@@ -1,7 +1,9 @@
+import pathlib
 import shutil
 
 import requests
-import pathlib
+
+from src.config import MAX_DOWNLOADS
 
 
 def get_file_ext(url):
@@ -20,7 +22,7 @@ def download_file(url, fname):
 
 def download_files(urls, output_folder):
     num_files = len(urls)
-    assert num_files < 1000
+    assert num_files < MAX_DOWNLOADS, f"Refusing to download {num_files} files at once"
 
     for i, url in enumerate(urls, start=1):
         file_no = f"{i:03}"

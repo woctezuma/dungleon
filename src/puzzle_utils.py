@@ -1,10 +1,11 @@
 from src.block_utils import extract_tiled_elements
+from src.config import ELEMENT_OFFSET, ELEMENT_WIDTH
 from src.image_utils import auto_crop_img_list, auto_crop, rescale_img_list
 
 
 def extract_puzzle_elements(img, trim_sprites=True, scale=1.0, verbose=True):
-    element_width = 128
-    element_offset = 15
+    element_width = ELEMENT_WIDTH
+    element_offset = ELEMENT_OFFSET
 
     if verbose:
         print(f"Original image shape: {img.shape}")
