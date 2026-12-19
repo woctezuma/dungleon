@@ -24,7 +24,19 @@ pip install -r requirements.txt
 
 ### Analyze patterns in solutions
 
-To analyze patterns in solutions, run [`dungleon.ipynb`][colab-notebook]
+To analyze patterns in solutions (character frequencies, positional
+statistics, common pairs, and letter-encoded solutions), run:
+
+```bash
+python analyze_solutions.py          # uses data/solutions.seen.md
+python analyze_solutions.py --all    # uses data/solutions.md
+```
+
+Solutions can be encoded as short letter strings via the mapping in
+[`data/letters.txt`][letters] (i-th letter <-> i-th character), e.g.
+`:ar: :ch: :ba: :ba: :wi:` -> `ACBBX`. See [`src/letter_utils.py`](src/letter_utils.py).
+
+To analyze patterns in solutions interactively, run [`dungleon.ipynb`][colab-notebook]
 [![Open In Colab][colab-badge]][colab-notebook]
 
 ### Match image templates with solutions
@@ -45,6 +57,13 @@ After this step, you should have generated a file identical to [`data/solutions.
 
 ![Template matching][template-matching]
 
+### Run tests
+
+```bash
+pip install -r requirements-dev.txt
+python -m pytest tests/
+```
+
 ## References
 
 - The [official website][game]
@@ -60,6 +79,7 @@ After this step, you should have generated a file identical to [`data/solutions.
 [img-sprites-original]: <https://www.dungleon.com/images/elements/big/sprites.png>
 [template-matching]: <https://github.com/woctezuma/dungleon/wiki/img/template_matching.png>
 [solutions-markdown]: <data/solutions.md>
+[letters]: <data/letters.txt>
 [wiki-rules]: <https://github.com/woctezuma/dungleon/wiki/Rules>
 [dungleon-starter-guesses]: <https://github.com/woctezuma/dungleon-bot>
 [colab-notebook]: <https://colab.research.google.com/github/woctezuma/dungleon/blob/colab/notebook/dungleon.ipynb>

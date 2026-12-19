@@ -1,15 +1,14 @@
 from skimage.transform import rescale
 
 from src.block_utils import extract_square_blocks
+from src.config import TRIMMED_KNIGHT_PUZZLE_WIDTH, TRIMMED_KNIGHT_SPRITE_WIDTH
 from src.data_utils import get_fname_for_character_sprites
 from src.image_utils import auto_crop_img_list, rescale_img_list
 from src.load_utils import load_img
 
 
-def get_rescale_factor():
-    trimmed_knight_puzzle_width = 86
-    trimmed_knight_sprite_width = 52
-    return trimmed_knight_puzzle_width / trimmed_knight_sprite_width
+def get_rescale_factor() -> float:
+    return TRIMMED_KNIGHT_PUZZLE_WIDTH / TRIMMED_KNIGHT_SPRITE_WIDTH
 
 
 def load_sprites_as_img(as_gray=True, scale=1.0):

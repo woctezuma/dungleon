@@ -1,13 +1,14 @@
 import numpy as np
 from skimage.feature import match_template
 
+from src.config import OTSU_FACTOR
 from src.convert_utils import convert_sprite_abscissa_to_index
 from src.display_utils import display_match
 from src.image_utils import auto_crop
 
 
 def match_puzzle_element(
-    sprites, puzzle_element, block_width=None, factor=0.87, verbose=False
+    sprites, puzzle_element, block_width=None, factor=OTSU_FACTOR, verbose=False
 ):
     if block_width is None:
         # NB: these blocks are squares anyway.
