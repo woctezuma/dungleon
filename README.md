@@ -3,6 +3,7 @@
 This repository contains Python code to study the hidden rules of Dungleon.
 
 [![Dungleon][img-cover]][game]
+[![CI][img-ci]][ci]
 
 ## Characters
 
@@ -19,6 +20,9 @@ As official emojis:
 ```bash
 pip install -r requirements.txt
 ```
+
+The demo scripts display images with `mediapy`. An interactive Qt backend is
+optional and can be installed separately with `pip install PyQt5`.
 
 ## Usage
 
@@ -39,6 +43,22 @@ Solutions can be encoded as short letter strings via the mapping in
 To analyze patterns in solutions interactively, run [`dungleon.ipynb`][colab-notebook]
 [![Open In Colab][colab-badge]][colab-notebook]
 
+### Suggest starter guesses
+
+To rank candidate starter guesses by expected information gain over the
+archived solutions, run:
+
+```bash
+python suggest_starter_guesses.py          # uses data/solutions.seen.md
+python suggest_starter_guesses.py --all    # uses data/solutions.md
+python suggest_starter_guesses.py --top 20 # show more guesses
+```
+
+The information gain of a guess is the entropy (in bits) of the feedback it
+produces over the archive: the more evenly a guess splits the archived
+solutions into distinct feedback groups, the more is learned from it. See
+[`src/guess_utils.py`](src/guess_utils.py) for the scoring details.
+
 ### Match image templates with solutions
 
 1) To download puzzles solutions for previous days, run:
@@ -57,12 +77,16 @@ After this step, you should have generated a file identical to [`data/solutions.
 
 ![Template matching][template-matching]
 
-### Run tests
+### Run tests and type checks
 
 ```bash
 pip install -r requirements-dev.txt
 python -m pytest tests/
+mypy
 ```
+
+Both are run automatically by the [CI workflow][ci] on every push and pull
+request.
 
 ## References
 
@@ -71,6 +95,8 @@ python -m pytest tests/
 - [Rules][wiki-rules] found by the community of players
 - A study of [the best starter guesses][dungleon-starter-guesses]
 
+[ci]: <https://github.com/woctezuma/dungleon/actions/workflows/ci.yml>
+[img-ci]: <https://github.com/woctezuma/dungleon/actions/workflows/ci.yml/badge.svg>
 [python-download]: <https://www.python.org/downloads/>
 [game]: <https://www.dungleon.com/>
 [solutions]: <https://public.amplenote.com/v9pKb8k54NRetqnjUodLsFKF>
